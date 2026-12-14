@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #242C39;
+  --color-card-bg: #2A3342;
+  --color-brand: #1D8D94;
+  --font-sans: "Niramit", sans-serif;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  margin: 0;
+}
