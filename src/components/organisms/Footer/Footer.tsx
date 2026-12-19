@@ -1,6 +1,8 @@
 import { Box, Container, Divider, Typography } from "@mui/material";
 
 export const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <Box component="footer" sx={{ width: "100%", mt: "auto", py: 3 }}>
       <Container maxWidth="lg">
@@ -13,7 +15,7 @@ export const Footer = () => {
             fontSize: "0.875rem",
           }}
         >
-          Copyright © 2024 Repayment. All Rights Reserved.
+          Copyright © {currentYear} PMUSDT.COM. All Rights Reserved.
         </Typography>
       </Container>
     </Box>

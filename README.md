@@ -1,75 +1,71 @@
-# React + TypeScript + Vite
+# pmusdt-app (PMUSDT.COM)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive dark-mode cryptocurrency exchange front-end built with **React**, **TypeScript**, **Vite**, **Material UI**, and **Supabase Authentication**.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[https://pmusdt-app.onrender.com](https://pmusdt-app.onrender.com)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Exchange Interface:** Main landing page (`/`) for initiating currency exchange flows.
+- **Authentication & Password Recovery:** Sign up, login, forgot password, and email-based password reset powered by Supabase Auth (`/login`, `/register`, `/forgot`, `/change-password`).
+- **Protected Dashboard:** Authenticated user area with nested routes for dashboard overview, profile, and partner views (`/dashboard`, `/dashboard/profile`, `/dashboard/partner`).
+- **Info Pages & Custom 404:** Includes About, Contact, and FAQ pages, plus a custom `NotFoundPage` for unmatched routes.
+- **Responsive Dark UI:** Built with Material UI following an atomic-style component structure.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Frontend:** React, TypeScript, Vite
+- **UI Library:** Material UI (`@mui/material`)
+- **Routing:** React Router (`react-router-dom`)
+- **Auth:** Supabase
+- **Deployment:** Render (Static Site)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── components/
+│   ├── atoms/        # Shared base components (e.g., ProtectedRoute)
+│   ├── organisms/    # Header, Footer
+│   └── templates/    # DashboardLayout
+├── context/          # AuthContext
+└── pages/            # Exchange, Auth, Dashboard, Info & NotFound pages
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Clone the repository:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone [https://github.com/owler1311/pmusdt-app.git](https://github.com/owler1311/pmusdt-app.git)
+cd pmusdt-app
 ```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Set up environment variables:
+
+Create a `.env` file in the root directory and add your Supabase project URL and public key using the variable names referenced in your Supabase client file.
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+5. Build for production:
+
+```bash
+npm run build
+```
+
+## Deployment Notes
+
+- **Render SPA Routing:** Configured a rewrite rule (`Source: /*`, `Destination: /index.html`, `Action: Rewrite`) so direct navigation and browser refreshes on internal routes work properly.
+- **Supabase Auth URLs:** Set `Site URL` to the production Render domain and whitelisted both local and production `/change-password` URLs in `Redirect URLs` for password recovery.

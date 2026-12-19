@@ -16,6 +16,7 @@ import { FaqPage } from "./pages/FaqPage";
 import { ChangePasswordPage } from "./pages/ChangePasswordPage";
 import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/atoms/ProtectedRoute";
+import { NotFoundPage } from "./pages/NotFoundPage";
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
             <Route path="profile" element={<ProfilePage />} />
             <Route path="partner" element={<PartnerPage />} />
           </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <Footer />
       </Box>
